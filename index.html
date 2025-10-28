@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Catalogue</title>
+</head>
+<body>
+    <h1>Book List</h1>
+    <div id="books"></div>
+
+    <script>
+        // Obtain the XML file
+        fetch('book.xml')
+            .then(response => response.text())
+            .then(xmlText => {
+                // Parsing XML
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+                
+                // 获取所有book元素
+                const books = xmlDoc.getElementsByTagName('book');
+                const booksDiv = document.getElementById('books');
+                
+                // Get all the "book" elements.
+                for (let i = 0; i < books.length; i++) {
+                    const book = books[i];
+                    const title = book.getElementsByTagName('title')[0].textContent;
+                    const author = book.getElementsByTagName('author')[0].textContent;
+                    const price = book.getElementsByTagName('price')[0].textContent;
+                    
+                    // Create a paragraph to display book information
+                    const p = document.createElement('p');
+                    p.innerHTML = `<strong>${title}</strong> by ${author} - $${price}`;
+                    booksDiv.appendChild(p);
+                }
+            });
+    </script>
+</body>
+</html>
